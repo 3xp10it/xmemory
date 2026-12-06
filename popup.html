@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 7v5l3 2"></path>
+        </svg>
+      </div>
+      <div class="titles">
+        <h1>xmemory</h1>
+        <p>不活跃 + 内存超阈值 → 自动关闭</p>
+      </div>
+    </div>
+    <label class="switch" title="启用/停用">
+      <input type="checkbox" id="enabled" />
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <section class="card">
+    <div class="row">
+      <span class="label">可管理标签页</span>
+      <span id="tabCount" class="value accent">--</span>
+    </div>
+    <div class="row">
+      <span class="label">超过内存阈值</span>
+      <span id="overCount" class="value">--</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>标签页 <span id="listHint" class="tiny"></span></h2>
+    <ul id="tabList" class="list">
+      <li class="empty">加载中…</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>设置</h2>
+    <label class="field">
+      <span>不活跃关闭（分钟）</span>
+      <input type="number" id="idleMinutes" min="1" max="240" step="1" />
+    </label>
+    <label class="field">
+      <span>JS 堆阈值（MB）</span>
+      <input type="number" id="memoryThresholdMB" min="0" max="4096" step="50" />
+    </label>
+    <label class="check">
+      <input type="checkbox" id="skipAudible" />
+      <span>正在播放声音时不关闭</span>
+    </label>
+    <label class="check">
+      <input type="checkbox" id="skipPinned" />
+      <span>固定标签页不关闭</span>
+    </label>
+    <p class="tip">读的是页面 JS 堆，约为任务管理器里进程内存的 1/3。例如这里 50 ≈ 任务管理器 150M；设 0 表示只看时间、不看内存。</p>
+  </section>
+
+  <section class="card">
+    <h2>网站规则 <span id="ruleCount" class="tiny"></span></h2>
+    <div class="rule-form">
+      <input type="text" id="ruleHost" placeholder="域名，如 bilibili.com" spellcheck="false" />
+      <input type="number" id="ruleMinutes" min="0" max="240" step="1" placeholder="分钟" title="0 = 永不关闭" />
+      <button id="addRule" type="button" class="mini">添加</button>
+    </div>
+    <button id="useCurrent" type="button" class="link-btn">重新填入当前网站</button>
+    <ul id="ruleList" class="list rule-list"></ul>
+    <p class="tip">打开面板时会自动填入当前标签页的域名和它当前生效的分钟数。按域名匹配，自动包含 www 和子域名；点列表里的分钟数可直接修改（回车或点「保存」，Esc 取消），× 删除。分钟填 0 = 该站永不自动关闭。</p>
+  </section>
+
+  <div class="actions">
+    <button id="checkNow" class="primary">立即检查一次</button>
+  </div>
+  <p class="hint" id="hint"></p>
+
+  <script src="popup.js"></script>
+</body>
+</html>
